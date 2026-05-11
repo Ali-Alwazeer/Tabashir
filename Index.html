@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tabashir — B2B GNPL Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:        #06090f;
+  --surface:   #0a1428;
+  --card:      #0e1b35;
+  --border:    #162444;
+  --border2:   #1e3260;
+  --gold:      #FBAB18;
+  --gold-lt:   #ffc340;
+  --gold-bg:   rgba(251,171,24,.10);
+  --blue:      #0F4B8F;
+  --blue-lt:   #2a6fc9;
+  --blue-bg:   rgba(15,75,143,.12);
+  --green:     #12d98a;
+  --green-bg:  rgba(18,217,138,.09);
+  --red:       #ff4d60;
+  --red-bg:    rgba(255,77,96,.09);
+  --amber:     #FBAB18;
+  --amber-bg:  rgba(251,171,24,.10);
+  --txt:       #eef3ff;
+  --txt2:      #7fa4d4;
+  --txt3:      #3d5c8a;
+  --radius:    12px;
+  --radius-lg: 18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6}
+
+/* ───── SCROLLBAR ───── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ───── LAYOUT ───── */
+#app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:240px;min-width:240px;background:#0F4B8F;border-right:1px solid #0a3870;display:flex;flex-direction:column;overflow:hidden;transition:width .3s}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:60px;min-height:60px;background:var(--card);border-bottom:1px solid var(--border);border-left:3px solid #FBAB18;display:flex;align-items:center;padding:0 24px;gap:16px}
+.content{flex:1;overflow-y:auto;padding:28px 32px}
+
+/* ───── LOGO ───── */
+.logo{height:60px;min-height:60px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.1);gap:10px}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.logo-text{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--txt);letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--gold);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+
+/* ───── NAV ───── */
+.nav{flex:1;padding:12px 10px;overflow-y:auto}
+.nav-section{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.35);padding:12px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.65);font-size:13.5px;font-weight:500;transition:all .15s;margin-bottom:2px;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-item.active{background:rgba(251,171,24,.18);color:#FBAB18}
+.nav-item .icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:#FBAB18;color:#000;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px}
+.nav-badge.blue{background:var(--blue)}
+
+/* ───── USER BLOCK ───── */
+.user-block{padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:rgba(251,171,24,.25);border:1px solid #FBAB18;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.user-name{font-size:13px;font-weight:600;color:#fff}
+.user-role{font-size:11px;color:rgba(255,255,255,.5)}
+
+/* ───── TOPBAR ───── */
+.topbar-title{font-family:'Sora',sans-serif;font-weight:600;font-size:15px;color:var(--txt)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:#FBAB18;color:#000;font-weight:700}
+.btn-primary:hover{background:#ffc340}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--txt);border-color:var(--txt3)}
+.btn-danger{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
+.btn-success{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+.btn-blue{background:#0F4B8F;color:#fff}
+.btn-blue:hover{background:#2a6fc9}
+.btn-sm{padding:5px 11px;font-size:12px}
+.notif-btn{width:36px;height:36px;border-radius:8px;background:var(--card);border:1px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;color:var(--txt2)}
+.notif-dot{position:absolute;top:6px;right:7px;width:8px;height:8px;background:var(--gold);border-radius:50%;border:2px solid var(--surface)}
+
+/* ───── CARDS ───── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.card-title{font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--txt);margin-bottom:16px}
+
+/* ───── STAT CARDS ───── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 22px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-card.gold::before{background:linear-gradient(90deg,#FBAB18,transparent)}
+.stat-card.blue::before{background:linear-gradient(90deg,#0F4B8F,transparent)}
+.stat-card.green::before{background:linear-gradient(90deg,var(--green),transparent)}
+.stat-card.amber::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+.stat-val{font-family:'Sora',sans-serif;font-weight:700;font-size:26px;color:var(--txt);letter-spacing:-1px}
+.stat-sub{font-size:12px;color:var(--txt3);margin-top:4px}
+.stat-icon{position:absolute;right:18px;top:18px;font-size:22px;opacity:.25}
+
+/* ───── TABLE ───── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--txt2);vertical-align:middle}
+td:first-child{color:var(--txt);font-weight:500}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+
+/* ───── BADGES ───── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%}
+.badge-gold{background:var(--gold-bg);color:var(--gold)}.badge-gold::before{background:var(--gold)}
+.badge-green{background:var(--green-bg);color:var(--green)}.badge-green::before{background:var(--green)}
+.badge-red{background:var(--red-bg);color:var(--red)}.badge-red::before{background:var(--red)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}.badge-amber::before{background:var(--amber)}
+.badge-blue{background:var(--blue-bg);color:var(--blue-lt)}.badge-blue::before{background:var(--blue-lt)}
+.badge-grey{background:var(--border);color:var(--txt3)}.badge-grey::before{background:var(--txt3)}
+
+/* ───── FORMS ───── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:11.5px;font-weight:600;color:var(--txt3);letter-spacing:.3px;text-transform:uppercase}
+input,select,textarea{background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;color:var(--txt);font-size:13.5px;font-family:'DM Sans',sans-serif;width:100%;transition:border-color .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input::placeholder{color:var(--txt3)}
+select option{background:var(--card)}
+textarea{resize:vertical;min-height:70px}
+
+/* ───── UPLOAD BOX ───── */
+.upload-box{border:1.5px dashed var(--border2);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--bg)}
+.upload-box:hover{border-color:var(--gold)}
+.upload-box .icon{font-size:22px;margin-bottom:6px}
+.upload-box p{font-size:12px;color:var(--txt3)}
+.upload-box.uploaded{border-color:var(--green);background:var(--green-bg)}
+.upload-box.uploaded p{color:var(--green)}
+
+/* ───── STEPS ───── */
+.steps{display:flex;align-items:center;margin-bottom:28px;gap:0}
+.step{display:flex;align-items:center;flex:1}
+.step-num{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--txt3);flex-shrink:0}
+.step.done .step-num{background:var(--green);border-color:var(--green);color:#fff}
+.step.active .step-num{background:var(--gold);border-color:var(--gold);color:#000}
+.step-label{font-size:11px;font-weight:600;color:var(--txt3);margin-left:7px;white-space:nowrap}
+.step.active .step-label{color:var(--gold)}
+.step.done .step-label{color:var(--green)}
+.step-line{flex:1;height:1.5px;background:var(--border2);margin:0 8px}
+.step.done .step-line{background:var(--green)}
+
+/* ───── MODAL ───── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px)}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);width:90%;max-width:640px;max-height:90vh;overflow-y:auto;animation:fadeUp .2s ease}
+.modal-lg{max-width:780px}
+.modal-header{padding:22px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--txt)}
+.modal-close{width:30px;height:30px;border-radius:6px;background:var(--border);border:none;cursor:pointer;color:var(--txt2);font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:22px 24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+/* ───── PLAN CARDS ───── */
+.plan-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan-card{border:2px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .15s;text-align:center}
+.plan-card:hover{border-color:var(--border2)}
+.plan-card.selected{border-color:var(--gold);background:var(--gold-bg)}
+.plan-card .plan-title{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--txt);margin-bottom:4px}
+.plan-card .plan-months{font-size:12px;color:var(--txt3);margin-bottom:10px}
+.plan-card .plan-payment{font-size:13px;font-weight:600;color:var(--gold)}
+.plan-card .plan-fee{font-size:11px;color:var(--txt3);margin-top:3px}
+
+/* ───── TIMELINE ───── */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:14px;padding-bottom:20px;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--border2);flex-shrink:0;margin-top:5px;position:relative;z-index:1}
+.tl-dot.active{background:var(--gold)}
+.tl-dot.done{background:var(--green)}
+.tl-line{position:absolute;left:4.5px;top:15px;bottom:-5px;width:1px;background:var(--border2)}
+.tl-item:last-child .tl-line{display:none}
+.tl-content{flex:1}
+.tl-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.tl-sub{font-size:12px;color:var(--txt3)}
+
+/* ───── NOTIF PANEL ───── */
+.notif-panel{position:fixed;right:0;top:0;bottom:0;width:340px;background:var(--card);border-left:1px solid var(--border);z-index:900;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.notif-panel.open{transform:translateX(0)}
+.notif-header{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.notif-list{flex:1;overflow-y:auto;padding:12px}
+.notif-item{padding:14px;border-radius:10px;margin-bottom:8px;cursor:pointer;border:1px solid var(--border);transition:all .15s}
+.notif-item:hover{border-color:var(--gold);background:var(--gold-bg)}
+.notif-item.unread{border-color:var(--border2);background:var(--surface)}
+.notif-item-title{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px}
+.notif-item-sub{font-size:12px;color:var(--txt3)}
+.notif-item-time{font-size:11px;color:var(--txt3);margin-top:6px}
+
+/* ───── LOGIN ───── */
+#login-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 30% 60%, rgba(15,75,143,.25) 0%, transparent 60%), var(--bg);display:flex;align-items:center;justify-content:center;z-index:2000}
+.login-card{background:var(--card);border:1px solid #1e3260;border-top:3px solid #FBAB18;border-radius:20px;padding:40px;width:440px;max-width:95vw;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.login-logo .logo-icon{width:44px;height:44px;border-radius:10px;font-size:22px;overflow:hidden}
+.login-tagline{font-size:13px;color:var(--txt3);margin-bottom:32px}
+.role-tabs{display:flex;gap:6px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:22px}
+.role-tab{flex:1;padding:8px;border-radius:7px;text-align:center;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--txt3);transition:all .15s}
+.role-tab.active{background:var(--card);color:#FBAB18;border:1px solid #FBAB18}
+
+/* ───── PAGE TRANSITIONS ───── */
+.page{display:none}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .2s ease}
+
+/* ───── INVOICE CARD ───── */
+.invoice-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+.invoice-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.invoice-row:last-child{margin-bottom:0}
+
+/* ───── PROGRESS BAR ───── */
+.progress-wrap{background:var(--border);border-radius:20px;height:6px;overflow:hidden;margin-top:6px}
+.progress-bar{height:100%;background:linear-gradient(90deg,#FBAB18,#ffd060);border-radius:20px;transition:width .5s}
+
+/* ───── ALERT ───── */
+.alert{border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.alert-icon{font-size:18px;flex-shrink:0}
+.alert-title{font-size:13px;font-weight:600}
+.alert-sub{font-size:12px;color:var(--txt3);margin-top:2px}
+.alert-success{background:var(--green-bg);border:1px solid var(--green)}
+.alert-info{background:var(--blue-bg);border:1px solid var(--blue)}
+.alert-warn{background:var(--amber-bg);border:1px solid var(--amber)}
+
+/* ───── SECTION HEADER ───── */
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sec-title{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--txt);letter-spacing:-.3px}
+.sec-sub{font-size:13px;color:var(--txt3);margin-top:3px}
+
+/* ───── CREDIT DISPLAY ───── */
+.credit-display{background:linear-gradient(135deg,#0F4B8F,#0a3870);border:1px solid #2a6fc9;border-radius:var(--radius-lg);padding:22px;margin-bottom:20px}
+.credit-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--txt3);margin-bottom:6px}
+.credit-amount{font-family:'Sora',sans-serif;font-weight:800;font-size:32px;color:#FBAB18;letter-spacing:-1.5px}
+.credit-used{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--txt3)}
+
+/* ───── EMPTY STATE ───── */
+.empty-state{text-align:center;padding:48px 20px;color:var(--txt3)}
+.empty-state .es-icon{font-size:40px;margin-bottom:12px;opacity:.4}
+.empty-state p{font-size:14px}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:768px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .sidebar{position:fixed;left:-240px;top:0;bottom:0;z-index:800;transition:left .3s}
+  .sidebar.open{left:0}
+  .form-grid{grid-template-columns:1fr}
+  .plan-cards{grid-template-columns:1fr}
+}
+
+/* ───── SWITCH ───── */
+.switch-wrap{display:flex;align-items:center;gap:8px}
+.switch{width:36px;height:20px;background:var(--border);border-radius:20px;cursor:pointer;position:relative;transition:background .15s}
+.switch.on{background:var(--green)}
+.switch::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:transform .15s}
+.switch.on::after{transform:translateX(16px)}
+
+/* ───── DIVIDER ───── */
+.divider{height:1px;background:var(--border);margin:18px 0}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.flex-gap{display:flex;align-items:center;gap:10px}
+.text-gold{color:var(--gold)}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.text-muted{color:var(--txt3)}
+.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}
+.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}
+.fw-600{font-weight:600}.fw-700{font-weight:700}
+.f-12{font-size:12px}.f-13{font-size:13px}.f-11{font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo" style="margin-bottom:16px">
+      <img src="data:image/png;base64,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" alt="Tabashir" style="height:56px;object-fit:contain;" />
+    </div>
+    <p class="login-tagline">Saudi Arabia's leading Buy-Now-Pay-Later solution for businesses.</p>
+
+    <div style="margin-bottom:14px;">
+      <label>Sign in as</label>
+      <div class="role-tabs mt-8">
+        <div class="role-tab active" onclick="setRole('admin',this)">⚙️ Admin</div>
+        <div class="role-tab" onclick="setRole('merchant',this)">🏪 Merchant</div>
+        <div class="role-tab" onclick="setRole('buyer',this)">🏢 Buyer</div>
+      </div>
+    </div>
+
+    <div id="login-account-select" style="margin-bottom:18px">
+      <label>Select Account</label>
+      <select id="account-select" style="margin-top:6px">
+        <option value="admin">Tabashir Admin</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Email</label>
+      <input type="email" value="admin@tabashir.sa" id="login-email" style="margin-top:6px" />
+    </div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label>Password</label>
+      <input type="password" value="••••••••" style="margin-top:6px" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:14px" onclick="doLogin()">
+      Sign In →
+    </button>
+    <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--txt3)">
+      Demo platform — select any role to explore
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ MAIN APP -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="data:image/png;base64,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" alt="Tabashir" style="height:38px;object-fit:contain;filter:brightness(0) invert(1);" />
+    </div>
+    <nav class="nav" id="main-nav"></nav>
+    <div class="user-block">
+      <div class="avatar" id="user-avatar">A</div>
+      <div>
+        <div class="user-name" id="user-name">Admin</div>
+        <div class="user-role" id="user-role">Platform Administrator</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="notif-btn" onclick="toggleNotif()" id="notif-btn">
+          🔔<span class="notif-dot" id="notif-dot"></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+    <div class="content" id="main-content"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-header">
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px">Notifications</div>
+    <button class="modal-close" onclick="toggleNotif()">✕</button>
+  </div>
+  <div class="notif-list" id="notif-list"></div>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-container"></div>
+
+<script>
+// ═══════════════════════════════════════ STATE
+let currentRole = 'admin';
+let currentAccount = 'admin';
+let currentPage = '';
+let notifOpen = false;
+let uploadedDocs = {};
+
+const state = {
+  merchants: [
+    {id:'M001',name:'Al-Noor Trading Co.',cr:'1010123456',vat:'300123456',rep:'Ahmed Al-Rashidi',email:'ahmed@alnoor.sa',phone:'+966 50 111 2222',status:'active',date:'2025-01-15',sector:'General Trading',limit:null,fees_email:'accounts@alnoor.sa'},
+    {id:'M002',name:'Saudi Tech Solutions',cr:'1010789012',vat:'300789012',rep:'Omar Al-Mutairi',email:'omar@sauditech.sa',phone:'+966 55 333 4444',status:'pending',date:'2025-04-20',sector:'Technology',limit:null,fees_email:'finance@sauditech.sa'},
+    {id:'M003',name:'Gulf Pharma Supplies',cr:'1010345678',vat:'300345678',rep:'Khalid Al-Qahtani',email:'khalid@gulfpharma.sa',phone:'+966 50 555 6666',status:'active',date:'2025-02-28',sector:'Healthcare',limit:null,fees_email:'billing@gulfpharma.sa'},
+  ],
+  buyers: [
+    {id:'B001',name:'Riyadh Construction LLC',cr:'2050111222',vat:'310111222',rep:'Faisal Al-Dosari',email:'faisal@riyadhcon.sa',phone:'+966 50 777 8888',status:'active',date:'2025-01-20',creditLimit:500000,creditUsed:185000,linkedMerchants:['M001','M003']},
+    {id:'B002',name:'Gulf Manufacturing Co.',cr:'2050333444',vat:'310333444',rep:'Nawaf Al-Harbi',email:'nawaf@gulfmfg.sa',phone:'+966 55 999 0000',status:'review',date:'2025-04-22',creditLimit:0,creditUsed:0,linkedMerchants:[]},
+    {id:'B003',name:'Eastern Province Foods',cr:'2050555666',vat:'310555666',rep:'Abdulrahman Al-Shehri',email:'ar@epfoods.sa',phone:'+966 50 222 3333',status:'active',date:'2025-03-10',creditLimit:250000,creditUsed:75000,linkedMerchants:['M001']},
+  ],
+  invoices: [
+    {id:'INV-2025-001',merchant:'M001',buyer:'B001',amount:45000,vat:6750,total:51750,date:'2025-04-25',expiry:'2025-05-25',status:'pending_buyer',plan:null,desc:'Office Equipment Supply — 50 units laptop, 30 units monitor'},
+    {id:'INV-2025-002',merchant:'M001',buyer:'B003',amount:18500,vat:2775,total:21275,date:'2025-04-20',expiry:'2025-05-20',status:'approved',plan:'3-months',desc:'Industrial Cleaning Supplies — Quarterly order'},
+    {id:'INV-2025-003',merchant:'M003',buyer:'B001',amount:92000,vat:13800,total:105800,date:'2025-04-15',expiry:'2025-05-15',status:'paid',plan:'6-months',desc:'Medical Equipment — Surgical consumables batch #7'},
+    {id:'INV-2025-004',merchant:'M001',buyer:'B001',amount:34000,vat:5100,total:39100,date:'2025-04-28',expiry:'2025-05-28',status:'pending_merchant',plan:null,desc:'Server Hardware — Dell PowerEdge R750'},
+  ],
+  notifications: {
+    admin: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {id:'n1',title:'New Merchant Application',sub:'Saudi Tech Solutions has registered for review',time:'2 hours ago',read:false,action:'merchants'},
+      {id:'n2',title:'Buyer Awaiting Credit Assignment',sub:'Gulf Manufacturing Co. — documents verified',time:'4 hours ago',read:false,action:'buyers'},
+    ],
+    merchant: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {id:'n3',title:'Invoice Approved',sub:'INV-2025-002 approved by Eastern Province Foods',time:'1 day ago',read:true,action:'orders'},
+      {id:'n4',title:'Invoice Paid',sub:'INV-2025-003 has been fully settled',time:'3 days ago',read:true,action:'orders'},
+    ],
+    buyer: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {id:'n5',title:'New Invoice Awaiting Review',sub:'Al-Noor Trading Co. has assigned INV-2025-001 — due for Review',time:'2 hours ago',read:false,action:'invoices'},
+      {id:'n6',title:'Payment Due in 5 Days',sub:'INV-2025-002 — 3rd installment SAR 7,091',time:'5 hours ago',read:false,action:'invoices'},
+    ]
+  }
+};
+
+// ═══════════════════════════════════════ LOGIN
+const roleAccounts = {
+  admin: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},{value:'admin',label:'Tabashir Admin',email:'admin@tabashir.sa'}],
+  merchant: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+    {value:'M001',label:'Al-Noor Trading Co.',email:'ahmed@alnoor.sa'},
+    {value:'M003',label:'Gulf Pharma Supplies',email:'khalid@gulfpharma.sa'},
+  ],
+  buyer: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+    {value:'B001',label:'Riyadh Construction LLC',email:'faisal@riyadhcon.sa'},
+    {value:'B003',label:'Eastern Province Foods',email:'ar@epfoods.sa'},
+  ]
+};
+
+function setRole(role, el) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const sel = document.getElementById('account-select');
+  sel.innerHTML = roleAccounts[role].map(a=>`<option value="${a.value}">${a.label}</option>`).join('');
+  document.getElementById('login-email').value = roleAccounts[role][0].email;
+}
+
+function doLogin() {
+  currentAccount = document.getElementById('account-select').value;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  initApp();
+}
+
+function logout() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  currentRole = 'admin';
+  document.querySelectorAll('.role-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  setRole('admin', document.querySelectorAll('.role-tab')[0]);
+}
+
+// ═══════════════════════════════════════ INIT
+function initApp() {
+  buildNav();
+  setUserBlock();
+  buildNotifications();
+  navigate(getDefaultPage());
+}
+
+function getDefaultPage() {
+  return 'dashboard';
+}
+
+function setUserBlock() {
+  const names = {admin:'Platform Admin', M001:'Ahmed Al-Rashidi', M003:'Khalid Al-Qahtani', B001:'Faisal Al-Dosari', B003:'Abdulrahman Al-Shehri'};
+  const roles = {admin:'Administrator', M001:'Al-Noor Trading Co.', M003:'Gulf Pharma Supplies', B001:'Riyadh Construction LLC', B003:'Eastern Province Foods'};
+  document.getElementById('user-avatar').textContent = names[currentAccount]?.[0]||'U';
+  document.getElementById('user-name').textContent = names[currentAccount]||'User';
+  document.getElementById('user-role').textContent = roles[currentAccount]||'';
+}
+
+function buildNav() {
+  const nav = document.getElementById('main-nav');
+  const navs = {
+    admin: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {icon:'📊',label:'Dashboard',page:'dashboard'},
+      {section:'Onboarding'},
+      {icon:'🏪',label:'Merchants',page:'merchants',badge:state.merchants.filter(m=>m.status==='pending').length},
+      {icon:'🏢',label:'Buyers',page:'buyers',badge:state.buyers.filter(b=>b.status==='review').length},
+      {section:'Operations'},
+      {icon:'📄',label:'All Invoices',page:'all-invoices'},
+      {icon:'💳',label:'Credit Management',page:'credit'},
+      {section:'Platform'},
+      {icon:'⚙️',label:'Settings',page:'settings'},
+    ],
+    merchant: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {icon:'📊',label:'Dashboard',page:'dashboard'},
+      {section:'Business'},
+      {icon:'📤',label:'Upload Invoice',page:'upload-invoice'},
+      {icon:'📋',label:'My Orders',page:'orders'},
+      {icon:'👥',label:'My Buyers',page:'my-buyers'},
+      {section:'Account'},
+      {icon:'👤',label:'Profile',page:'profile'},
+    ],
+    buyer: [
+      {icon:'🔀',label:'Process Flow',page:'flowchart'},
+      {icon:'📊',label:'Dashboard',page:'dashboard'},
+      {section:'Financing'},
+      {icon:'📥',label:'My Invoices',page:'invoices'},
+      {icon:'💳',label:'Payment Plans',page:'payment-plans'},
+      {section:'Account'},
+      {icon:'👤',label:'Profile',page:'profile'},
+    ]
+  };
+  const items = navs[currentRole]||[];
+  nav.innerHTML = items.map(item=>{
+    if(item.section) return `<div class="nav-section">${item.section}</div>`;
+    const badge = item.badge ? `<span class="nav-badge">${item.badge}</span>` : '';
+    return `<div class="nav-item" data-page="${item.page}" onclick="navigate('${item.page}')"><span class="icon">${item.icon}</span>${item.label}${badge}</div>`;
+  }).join('');
+}
+
+function navigate(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.classList.toggle('active', el.dataset.page===page);
+  });
+  const titles = {
+    dashboard:'Dashboard',merchants:'Merchant Applications',buyers:'Buyer Applications','all-invoices':'All Invoices',credit:'Credit Management',settings:'Settings',
+    'upload-invoice':'Upload Invoice',orders:'My Orders','my-buyers':'My Buyers',profile:'My Profile',flowchart:'Process Flowchart',
+    invoices:'My Invoices','payment-plans':'Payment Plans'
+  };
+  document.getElementById('page-title').textContent = titles[page]||page;
+  const content = document.getElementById('main-content');
+  content.innerHTML = '';
+  content.classList.remove('fade-in');
+  void content.offsetWidth;
+  content.classList.add('fade-in');
+  const renderers = {
+    dashboard: renderDashboard,
+    merchants: renderMerchants,
+    buyers: renderBuyers,
+    'all-invoices': renderAllInvoices,
+    credit: renderCredit,
+    settings: renderSettings,
+    'upload-invoice': renderUploadInvoice,
+    orders: renderOrders,
+    'my-buyers': renderMyBuyers,
+    profile: renderProfile,
+    invoices: renderBuyerInvoices,
+    'payment-plans': renderPaymentPlans,
+    'flowchart': renderFlowchart,
+  };
+  if(renderers[page]) renderers[page]();
+  else content.innerHTML = `<div class="empty-state"><div class="es-icon">🚧</div><p>This page is under construction</p></div>`;
+}
+
+// ═══════════════════════════════════════ FORMAT HELPERS
+function fmt(n){return'SAR '+n.toLocaleString('en-SA',{minimumFractionDigits:0})}
+function pct(used,total){return total?Math.round(used/total*100):0}
+function invoiceStatus(s){
+  const map={pending_buyer:'badge-amber',pending_merchant:'badge-blue',approved:'badge-green',paid:'badge-green',disputed:'badge-red',cancelled:'badge-red'};
+  const lab={pending_buyer:'Pending Buyer',pending_merchant:'Draft',approved:'Approved',paid:'Paid',disputed:'Disputed'};
+  return `<span class="badge ${map[s]||'badge-grey'}">${lab[s]||s}</span>`;
+}
+function merchantStatus(s){
+  const map={active:'badge-green',pending:'badge-amber',rejected:'badge-red'};
+  return `<span class="badge ${map[s]||'badge-grey'}">${s.charAt(0).toUpperCase()+s.slice(1)}</span>`;
+}
+function getMerchant(id){return state.merchants.find(m=>m.id===id)||{name:'Unknown'}}
+function getBuyer(id){return state.buyers.find(b=>b.id===id)||{name:'Unknown'}}
+
+// ═══════════════════════════════════════ DASHBOARD
+function renderDashboard() {
+  if(currentRole==='admin') renderAdminDashboard();
+  else if(currentRole==='merchant') renderMerchantDashboard();
+  else renderBuyerDashboard();
+}
+
+function renderAdminDashboard() {
+  const activeMerchants = state.merchants.filter(m=>m.status==='active').length;
+  const pendingMerchants = state.merchants.filter(m=>m.status==='pending').length;
+  const activeBuyers = state.buyers.filter(b=>b.status==='active').length;
+  const pendingBuyers = state.buyers.filter(b=>b.status==='review').length;
+  const totalInvoiced = state.invoices.reduce((a,i)=>a+i.total,0);
+  const activeInvoices = state.invoices.filter(i=>['pending_buyer','approved'].includes(i.status)).length;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Platform Overview</div><div class="sec-sub">Real-time B2B GNPL operations</div></div></div>
+    <div class="stats-grid">
+      <div class="stat-card gold"><div class="stat-label">Active Merchants</div><div class="stat-val">${activeMerchants}</div><div class="stat-sub">${pendingMerchants} pending review</div><div class="stat-icon">🏪</div></div>
+      <div class="stat-card blue"><div class="stat-label">Active Buyers</div><div class="stat-val">${activeBuyers}</div><div class="stat-sub">${pendingBuyers} awaiting credit</div><div class="stat-icon">🏢</div></div>
+      <div class="stat-card green"><div class="stat-label">Total Financed</div><div class="stat-val" style="font-size:18px">${fmt(totalInvoiced)}</div><div class="stat-sub">Across ${state.invoices.length} invoices</div><div class="stat-icon">💰</div></div>
+      <div class="stat-card amber"><div class="stat-label">Active Invoices</div><div class="stat-val">${activeInvoices}</div><div class="stat-sub">In progress financing</div><div class="stat-icon">📄</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card">
+        <div class="card-title">⏳ Pending Actions</div>
+        ${pendingMerchants?`<div class="alert alert-warn"><div class="alert-icon">🏪</div><div><div class="alert-title">${pendingMerchants} Merchant Application(s)</div><div class="alert-sub">Awaiting KYC review and approval</div></div><button class="btn btn-ghost btn-sm" style="margin-left:auto;flex-shrink:0" onclick="navigate('merchants')">Review</button></div>`:''}
+        ${pendingBuyers?`<div class="alert alert-info"><div class="alert-icon">🏢</div><div><div class="alert-title">${pendingBuyers} Buyer(s) Awaiting Credit</div><div class="alert-sub">Documents verified — assign credit limit</div></div><button class="btn btn-ghost btn-sm" style="margin-left:auto;flex-shrink:0" onclick="navigate('buyers')">Assign</button></div>`:''}
+        ${!pendingMerchants&&!pendingBuyers?`<div class="empty-state" style="padding:20px"><div class="es-icon">✅</div><p>No pending actions</p></div>`:''}
+      </div>
+      <div class="card">
+        <div class="card-title">📄 Recent Invoices</div>
+        ${state.invoices.slice(0,4).map(inv=>`
+          <div class="invoice-card">
+            <div class="invoice-row"><span class="fw-600 f-13">${inv.id}</span>${invoiceStatus(inv.status)}</div>
+            <div class="invoice-row"><span class="text-muted f-12">${getMerchant(inv.merchant).name} → ${getBuyer(inv.buyer).name}</span><span class="text-gold fw-600 f-13">${fmt(inv.total)}</span></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="card mt-16">
+      <div class="card-title">📊 Buyer Credit Utilization</div>
+      ${state.buyers.filter(b=>b.creditLimit>0).map(b=>`
+        <div style="margin-bottom:16px">
+          <div class="flex-between mb-4"><span class="fw-600 f-13">${b.name}</span><span class="text-muted f-12">${fmt(b.creditUsed)} / ${fmt(b.creditLimit)}</span></div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct(b.creditUsed,b.creditLimit)}%"></div></div>
+          <div style="text-align:right;font-size:11px;color:var(--txt3);margin-top:3px">${pct(b.creditUsed,b.creditLimit)}% utilized</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderMerchantDashboard() {
+  const myInvoices = state.invoices.filter(i=>i.merchant===currentAccount);
+  const pending = myInvoices.filter(i=>i.status==='pending_buyer').length;
+  const paid = myInvoices.filter(i=>i.status==='paid');
+  const totalPaid = paid.reduce((a,i)=>a+i.total,0);
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header">
+      <div><div class="sec-title">Welcome back, ${getMerchant(currentAccount).rep.split(' ')[0]}</div><div class="sec-sub">${getMerchant(currentAccount).name} — Merchant Dashboard</div></div>
+      <button class="btn btn-primary" onclick="navigate('upload-invoice')">📤 Upload Invoice</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card gold"><div class="stat-label">Total Invoices</div><div class="stat-val">${myInvoices.length}</div><div class="stat-sub">All time</div><div class="stat-icon">📄</div></div>
+      <div class="stat-card amber"><div class="stat-label">Pending Approval</div><div class="stat-val">${pending}</div><div class="stat-sub">Awaiting buyer action</div><div class="stat-icon">⏳</div></div>
+      <div class="stat-card green"><div class="stat-label">Total Settled</div><div class="stat-val" style="font-size:18px">${fmt(totalPaid)}</div><div class="stat-sub">${paid.length} invoices paid</div><div class="stat-icon">✅</div></div>
+      <div class="stat-card blue"><div class="stat-label">Active Buyers</div><div class="stat-val">${state.buyers.filter(b=>b.linkedMerchants.includes(currentAccount)).length}</div><div class="stat-sub">Linked to your account</div><div class="stat-icon">🤝</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title flex-between">📋 Recent Orders <button class="btn btn-ghost btn-sm" onclick="navigate('orders')">View All</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice ID</th><th>Buyer</th><th>Amount</th><th>Date</th><th>Status</th><th>Fulfilment</th></tr></thead>
+          <tbody>
+            ${myInvoices.map(inv=>`
+              <tr>
+                <td>${inv.id}</td>
+                <td>${getBuyer(inv.buyer).name}</td>
+                <td class="text-gold">${fmt(inv.total)}</td>
+                <td class="text-muted">${inv.date}</td>
+                <td>${invoiceStatus(inv.status)}</td>
+                <td>${inv.status==='approved'||inv.status==='paid'?'<span class="badge badge-green">Ship Now</span>':'<span class="badge badge-grey">On Hold</span>'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderBuyerDashboard() {
+  const b = getBuyer(currentAccount);
+  const myInvoices = state.invoices.filter(i=>i.buyer===currentAccount);
+  const pendingInv = myInvoices.filter(i=>i.status==='pending_buyer');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header">
+      <div><div class="sec-title">Welcome, ${b.rep.split(' ')[0]}</div><div class="sec-sub">${b.name}</div></div>
+    </div>
+    <div class="credit-display">
+      <div class="credit-label">Available Credit Limit</div>
+      <div class="credit-amount">${fmt(b.creditLimit - b.creditUsed)}</div>
+      <div class="progress-wrap mt-12"><div class="progress-bar" style="width:${pct(b.creditUsed,b.creditLimit)}%"></div></div>
+      <div class="credit-used"><span>Used: ${fmt(b.creditUsed)}</span><span>Total Limit: ${fmt(b.creditLimit)}</span></div>
+    </div>
+    ${pendingInv.length?`
+      <div class="alert alert-warn" style="cursor:pointer" onclick="navigate('invoices')">
+        <div class="alert-icon">📥</div>
+        <div><div class="alert-title">${pendingInv.length} Invoice(s) Awaiting Your Approval</div><div class="alert-sub">Review, select payment plan & checkout</div></div>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto;flex-shrink:0">Review →</button>
+      </div>
+    `:''}
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card gold"><div class="stat-label">Total Invoices</div><div class="stat-val">${myInvoices.length}</div><div class="stat-icon">📄</div></div>
+      <div class="stat-card amber"><div class="stat-label">Pending Review</div><div class="stat-val">${pendingInv.length}</div><div class="stat-icon">⏳</div></div>
+      <div class="stat-card green"><div class="stat-label">Credit Utilized</div><div class="stat-val">${pct(b.creditUsed,b.creditLimit)}%</div><div class="stat-icon">💳</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📄 My Invoice History</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice ID</th><th>Merchant</th><th>Amount</th><th>Plan</th><th>Status</th></tr></thead>
+          <tbody>
+            ${myInvoices.map(inv=>`
+              <tr>
+                <td>${inv.id}</td>
+                <td>${getMerchant(inv.merchant).name}</td>
+                <td class="text-gold">${fmt(inv.total)}</td>
+                <td>${inv.plan?`<span class="badge badge-blue">${inv.plan}</span>`:'<span class="text-muted">—</span>'}</td>
+                <td>${invoiceStatus(inv.status)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════ ADMIN — MERCHANTS
+function renderMerchants() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Merchant Applications</div><div class="sec-sub">Review KYC documents and activate merchant accounts</div></div></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Merchant</th><th>CR Number</th><th>Representative</th><th>Applied</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.merchants.map(m=>`
+              <tr>
+                <td><div>${m.name}</div><div class="text-muted f-12">${m.sector}</div></td>
+                <td class="text-muted">${m.cr}</td>
+                <td>${m.rep}<div class="text-muted f-12">${m.email}</div></td>
+                <td class="text-muted">${m.date}</td>
+                <td>${merchantStatus(m.status)}</td>
+                <td>
+                  <div class="flex-gap">
+                    <button class="btn btn-ghost btn-sm" onclick="viewMerchantDocs('${m.id}')">📄 Docs</button>
+                    ${m.status==='pending'?`
+                      <button class="btn btn-success btn-sm" onclick="approveMerchant('${m.id}')">✓ Approve</button>
+                      <button class="btn btn-danger btn-sm" onclick="rejectMerchant('${m.id}')">✕ Reject</button>
+                    `:`<button class="btn btn-ghost btn-sm" onclick="viewMerchantDetail('${m.id}')">View</button>`}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewMerchantDocs(id) {
+  const m = getMerchant(id);
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">📄 Documents — ${m.name}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info mb-16"><div class="alert-icon">ℹ️</div><div><div class="alert-title">KYC Document Checklist</div><div class="alert-sub">Verify all documents before approving</div></div></div>
+      ${[['Commercial Registration Certificate','✅ Uploaded — Valid until 2026-12-31'],['Power of Attorney Representative ID','✅ Uploaded — National ID 1078xxxxxx'],['Bank-Issued IBAN Letter','✅ Uploaded — IBAN SA03 8000 0000 6080 1016 7519'],['Power of Attorney Document','✅ Uploaded — Notarized'],['VAT Registration Certificate','✅ Uploaded — VAT# '+m.vat]].map(([doc,status])=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:18px">📋</span>
+          <div style="flex:1"><div class="fw-600 f-13">${doc}</div><div class="text-muted f-12 mt-4">${status}</div></div>
+          <button class="btn btn-ghost btn-sm">👁 View</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="modal-footer">
+      ${m.status==='pending'?`<button class="btn btn-danger" onclick="rejectMerchant('${m.id}');closeModal()">✕ Reject</button><button class="btn btn-primary" onclick="approveMerchant('${m.id}');closeModal()">✓ Approve Merchant</button>`:`<button class="btn btn-ghost" onclick="closeModal()">Close</button>`}
+    </div>
+  `);
+}
+
+function approveMerchant(id) {
+  state.merchants.find(m=>m.id===id).status='active';
+  closeModal();
+  renderMerchants();
+  buildNav();
+  showToast('✅ Merchant approved and account activated!','green');
+}
+
+function rejectMerchant(id) {
+  state.merchants.find(m=>m.id===id).status='rejected';
+  closeModal();
+  renderMerchants();
+  buildNav();
+  showToast('Merchant application rejected','red');
+}
+
+// ═══════════════════════════════════════ ADMIN — BUYERS
+function renderBuyers() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Buyer Applications</div><div class="sec-sub">Review documents and assign credit limits</div></div></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Buyer</th><th>CR Number</th><th>Representative</th><th>Status</th><th>Credit Limit</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.buyers.map(b=>`
+              <tr>
+                <td><div>${b.name}</div><div class="text-muted f-12">${b.email}</div></td>
+                <td class="text-muted">${b.cr}</td>
+                <td>${b.rep}</td>
+                <td>${merchantStatus(b.status==='review'?'pending':b.status)}</td>
+                <td>${b.creditLimit?`<span class="text-gold fw-600">${fmt(b.creditLimit)}</span>`:'<span class="text-muted">Not assigned</span>'}</td>
+                <td>
+                  <div class="flex-gap">
+                    <button class="btn btn-ghost btn-sm" onclick="viewBuyerDocs('${b.id}')">📄 Docs</button>
+                    ${b.status==='review'?`<button class="btn btn-primary btn-sm" onclick="assignCredit('${b.id}')">💳 Assign Credit</button>`:`<button class="btn btn-ghost btn-sm" onclick="editCredit('${b.id}')">Edit Limit</button>`}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function viewBuyerDocs(id) {
+  const b = getBuyer(id);
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">📄 Documents — ${b.name}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      ${[['Commercial Registration','✅ Valid — CR# '+b.cr],['Owner / Power of Attorney ID','✅ Iqama / National ID verified'],['Certified IBAN Letter','✅ Bank-certified — IBAN SA...'],['VAT Registration Certificate','✅ VAT# '+b.vat],['Audited Financial Accounts','✅ FY2023 — Uploaded'],['VAT Returns (Last 4 Quarters)','✅ Q1-Q4 2024 — Uploaded'],['Bank Statements (6 Months)','✅ Oct 2024 – Apr 2025']].map(([doc,status])=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:18px">📋</span>
+          <div style="flex:1"><div class="fw-600 f-13">${doc}</div><div class="text-muted f-12 mt-4">${status}</div></div>
+          <button class="btn btn-ghost btn-sm">👁 View</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="modal-footer">
+      ${b.status==='review'?`<button class="btn btn-primary" onclick="closeModal();assignCredit('${b.id}')">💳 Assign Credit Limit</button>`:`<button class="btn btn-ghost" onclick="closeModal()">Close</button>`}
+    </div>
+  `);
+}
+
+function assignCredit(id) {
+  const b = getBuyer(id);
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">💳 Assign Credit Limit — ${b.name}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info mb-16"><div class="alert-icon">📊</div><div><div class="alert-title">Credit Assessment Summary</div><div class="alert-sub">Based on financial documents and bank statements reviewed</div></div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Credit Limit (SAR)</label><input type="number" id="credit-input" value="300000" style="margin-top:6px" /></div>
+        <div class="form-group"><label>Payment Terms</label><select style="margin-top:6px"><option>Net 30</option><option>Net 60</option><option>Net 90</option></select></div>
+        <div class="form-group"><label>Max Installment Plans</label><select style="margin-top:6px"><option>3 Months</option><option>6 Months</option><option selected>12 Months</option></select></div>
+        <div class="form-group"><label>Risk Category</label><select style="margin-top:6px"><option>Low Risk</option><option selected>Medium Risk</option><option>High Risk</option></select></div>
+        <div class="form-group full"><label>Internal Notes</label><textarea style="margin-top:6px" placeholder="Credit committee notes...">Financials reviewed. Healthy revenue growth. Moderate credit risk.</textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmCredit('${id}')">✓ Activate Account & Assign Limit</button>
+    </div>
+  `);
+}
+
+function editCredit(id) { assignCredit(id); }
+
+function confirmCredit(id) {
+  const val = parseInt(document.getElementById('credit-input').value)||0;
+  const b = state.buyers.find(b=>b.id===id);
+  b.creditLimit = val;
+  b.status = 'active';
+  closeModal();
+  renderBuyers();
+  buildNav();
+  showToast(`✅ Buyer activated with ${fmt(val)} credit limit!`,'green');
+}
+
+// ═══════════════════════════════════════ ADMIN — ALL INVOICES
+function renderAllInvoices() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">All Invoices</div><div class="sec-sub">Platform-wide invoice tracking</div></div></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice ID</th><th>Merchant</th><th>Buyer</th><th>Amount</th><th>VAT</th><th>Total</th><th>Date</th><th>Plan</th><th>Status</th></tr></thead>
+          <tbody>
+            ${state.invoices.map(inv=>`
+              <tr>
+                <td>${inv.id}</td>
+                <td>${getMerchant(inv.merchant).name}</td>
+                <td>${getBuyer(inv.buyer).name}</td>
+                <td class="text-muted">${fmt(inv.amount)}</td>
+                <td class="text-muted">${fmt(inv.vat)}</td>
+                <td class="text-gold fw-600">${fmt(inv.total)}</td>
+                <td class="text-muted">${inv.date}</td>
+                <td>${inv.plan?`<span class="badge badge-blue">${inv.plan}</span>`:'—'}</td>
+                <td>${invoiceStatus(inv.status)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════ ADMIN — CREDIT
+function renderCredit() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Credit Management</div><div class="sec-sub">Buyer credit limits and utilization</div></div></div>
+    ${state.buyers.filter(b=>b.creditLimit>0).map(b=>`
+      <div class="card mb-16">
+        <div class="flex-between mb-12">
+          <div><div class="fw-600" style="font-size:15px">${b.name}</div><div class="text-muted f-12 mt-4">${b.cr} · ${b.email}</div></div>
+          <div class="flex-gap">
+            ${merchantStatus(b.status)}
+            <button class="btn btn-ghost btn-sm" onclick="editCredit('${b.id}')">Edit Limit</button>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div style="background:var(--bg);border-radius:10px;padding:14px;text-align:center"><div class="stat-label">Total Limit</div><div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--gold);margin-top:4px">${fmt(b.creditLimit)}</div></div>
+          <div style="background:var(--bg);border-radius:10px;padding:14px;text-align:center"><div class="stat-label">Utilized</div><div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--amber);margin-top:4px">${fmt(b.creditUsed)}</div></div>
+          <div style="background:var(--bg);border-radius:10px;padding:14px;text-align:center"><div class="stat-label">Available</div><div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--green);margin-top:4px">${fmt(b.creditLimit-b.creditUsed)}</div></div>
+        </div>
+        <div class="progress-wrap mt-12"><div class="progress-bar" style="width:${pct(b.creditUsed,b.creditLimit)}%"></div></div>
+        <div class="flex-between mt-4 f-11 text-muted"><span>${pct(b.creditUsed,b.creditLimit)}% utilized</span><span>Linked merchants: ${b.linkedMerchants.map(id=>getMerchant(id).name).join(', ')||'None'}</span></div>
+      </div>
+    `).join('')}
+  `;
+}
+
+// ═══════════════════════════════════════ MERCHANT — UPLOAD INVOICE
+function renderUploadInvoice() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Upload Invoice</div><div class="sec-sub">Submit an invoice for GNPL financing</div></div></div>
+    <div style="max-width:700px">
+      <div class="card">
+        <div class="card-title">📤 New Invoice Details</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Buyer</label>
+            <select id="inv-buyer" style="margin-top:6px">
+              ${state.buyers.filter(b=>b.status==='active'&&b.linkedMerchants.includes(currentAccount)).map(b=>`<option value="${b.id}">${b.name} (Limit: ${fmt(b.creditLimit)})</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Invoice ID</label>
+            <input type="text" id="inv-id" placeholder="e.g. INV-2025-007" style="margin-top:6px" />
+          </div>
+          <div class="form-group">
+            <label>Invoice Creation Date</label>
+            <input type="date" id="inv-date" value="2025-04-28" style="margin-top:6px" />
+          </div>
+          <div class="form-group">
+            <label>Invoice Expiry Date</label>
+            <input type="date" id="inv-expiry" value="2025-05-28" style="margin-top:6px" />
+          </div>
+          <div class="form-group">
+            <label>Amount (excl. VAT) — SAR</label>
+            <input type="number" id="inv-amount" placeholder="0.00" style="margin-top:6px" oninput="calcVAT()" />
+          </div>
+          <div class="form-group">
+            <label>VAT Amount (15%) — SAR</label>
+            <input type="number" id="inv-vat" placeholder="Auto-calculated" style="margin-top:6px;background:#05080e" readonly />
+          </div>
+          <div class="form-group full">
+            <label>Description / Notes</label>
+            <textarea id="inv-desc" placeholder="Product description, quantity, specifications..." style="margin-top:6px"></textarea>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="form-group">
+          <label>Upload Invoice PDF</label>
+          <div class="upload-box mt-8" id="inv-upload-box" onclick="simulateUpload('inv-upload-box','inv-upload-label')">
+            <div class="icon">📄</div>
+            <p id="inv-upload-label">Click to upload invoice PDF (max 5MB)</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div id="inv-total-display" style="background:var(--bg);border-radius:10px;padding:16px;display:none">
+          <div class="flex-between mb-8"><span class="text-muted">Subtotal</span><span id="inv-sub-show" class="fw-600">—</span></div>
+          <div class="flex-between mb-8"><span class="text-muted">VAT (15%)</span><span id="inv-vat-show" class="fw-600">—</span></div>
+          <div class="flex-between" style="border-top:1px solid var(--border);padding-top:10px"><span class="fw-600">Total Invoice Amount</span><span id="inv-total-show" class="text-gold fw-600" style="font-size:16px">—</span></div>
+        </div>
+        <div class="flex-gap mt-20" style="justify-content:flex-end">
+          <button class="btn btn-ghost" onclick="navigate('orders')">Cancel</button>
+          <button class="btn btn-primary" onclick="submitInvoice()">📤 Submit Invoice</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function calcVAT() {
+  const amt = parseFloat(document.getElementById('inv-amount').value)||0;
+  const vat = Math.round(amt*0.15*100)/100;
+  const total = amt+vat;
+  document.getElementById('inv-vat').value = vat||'';
+  const disp = document.getElementById('inv-total-display');
+  if(amt>0){
+    disp.style.display='block';
+    document.getElementById('inv-sub-show').textContent = fmt(amt);
+    document.getElementById('inv-vat-show').textContent = fmt(vat);
+    document.getElementById('inv-total-show').textContent = fmt(total);
+  } else disp.style.display='none';
+}
+
+function submitInvoice() {
+  const buyer = document.getElementById('inv-buyer')?.value;
+  const id = document.getElementById('inv-id')?.value||'INV-'+Date.now();
+  const amt = parseFloat(document.getElementById('inv-amount')?.value)||0;
+  if(!amt){showToast('Please enter invoice amount','red');return;}
+  const vat = Math.round(amt*0.15*100)/100;
+  state.invoices.unshift({id,merchant:currentAccount,buyer,amount:amt,vat,total:amt+vat,date:'2025-04-28',expiry:'2025-05-28',status:'pending_buyer',plan:null,desc:document.getElementById('inv-desc')?.value||''});
+  state.notifications.buyer.unshift({id:'nn'+Date.now(),title:'New Invoice Assigned',sub:`${getMerchant(currentAccount).name} has assigned ${id} for your review`,time:'Just now',read:false,action:'invoices'});
+  navigate('orders');
+  showToast('✅ Invoice submitted! Buyer has been notified.','green');
+}
+
+// ═══════════════════════════════════════ MERCHANT — ORDERS
+function renderOrders() {
+  const myInvoices = state.invoices.filter(i=>i.merchant===currentAccount);
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header">
+      <div><div class="sec-title">My Orders</div><div class="sec-sub">Track invoice status and fulfilment</div></div>
+      <button class="btn btn-primary" onclick="navigate('upload-invoice')">📤 Upload Invoice</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice ID</th><th>Buyer</th><th>Description</th><th>Total (incl. VAT)</th><th>Date</th><th>Payment Plan</th><th>Invoice Status</th><th>Fulfilment</th></tr></thead>
+          <tbody>
+            ${myInvoices.length?myInvoices.map(inv=>`
+              <tr>
+                <td>${inv.id}</td>
+                <td>${getBuyer(inv.buyer).name}</td>
+                <td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="text-muted f-12">${inv.desc}</td>
+                <td class="text-gold fw-600">${fmt(inv.total)}</td>
+                <td class="text-muted">${inv.date}</td>
+                <td>${inv.plan?`<span class="badge badge-blue">${inv.plan}</span>`:'<span class="text-muted">—</span>'}</td>
+                <td>${invoiceStatus(inv.status)}</td>
+                <td>
+                  ${inv.status==='approved'?`<button class="btn btn-success btn-sm" onclick="confirmShip('${inv.id}')">🚚 Confirm Ship</button>`:
+                    inv.status==='paid'?`<span class="badge badge-green">Shipped & Settled</span>`:
+                    `<span class="badge badge-grey">Awaiting Approval</span>`}
+                </td>
+              </tr>
+            `).join('') : `<tr><td colspan="8"><div class="empty-state"><div class="es-icon">📭</div><p>No invoices yet</p></div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function confirmShip(invId) {
+  showModal(`
+    <div class="modal-header"><div class="modal-title">🚚 Confirm Shipment</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="alert alert-success mb-16"><div class="alert-icon">✅</div><div><div class="alert-title">Invoice Approved — Ready to Ship</div><div class="alert-sub">Buyer has selected payment plan and made first payment. You may now proceed with delivery.</div></div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Shipment Method</label><select style="margin-top:6px"><option>Road Freight</option><option>Air Freight</option><option>Direct Delivery</option></select></div>
+        <div class="form-group"><label>Tracking Number</label><input type="text" placeholder="e.g. SA123456789" style="margin-top:6px" /></div>
+        <div class="form-group"><label>Expected Delivery</label><input type="date" value="2025-05-05" style="margin-top:6px" /></div>
+        <div class="form-group"><label>Delivery Notes</label><input type="text" placeholder="Optional notes" style="margin-top:6px" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="doShip('${invId}')">✓ Confirm & Notify Buyer</button>
+    </div>
+  `);
+}
+
+function doShip(id) {
+  state.invoices.find(i=>i.id===id).status='paid';
+  closeModal();
+  renderOrders();
+  showToast('🚚 Shipment confirmed! Buyer has been notified.','green');
+}
+
+function renderMyBuyers() {
+  const myBuyers = state.buyers.filter(b=>b.linkedMerchants.includes(currentAccount));
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">My Buyers</div><div class="sec-sub">Active buyers connected to your account</div></div></div>
+    ${myBuyers.map(b=>`
+      <div class="card mb-12">
+        <div class="flex-between">
+          <div><div class="fw-600" style="font-size:15px">${b.name}</div><div class="text-muted f-12 mt-4">${b.rep} · ${b.email}</div></div>
+          ${merchantStatus(b.status)}
+        </div>
+        <div class="divider"></div>
+        <div class="form-grid-3">
+          <div><div class="text-muted f-11">Credit Limit</div><div class="text-gold fw-600 mt-4">${fmt(b.creditLimit)}</div></div>
+          <div><div class="text-muted f-11">Available</div><div class="text-green fw-600 mt-4">${fmt(b.creditLimit-b.creditUsed)}</div></div>
+          <div><div class="text-muted f-11">Utilized</div><div class="text-muted fw-600 mt-4">${pct(b.creditUsed,b.creditLimit)}%</div></div>
+        </div>
+        <div class="progress-wrap mt-12"><div class="progress-bar" style="width:${pct(b.creditUsed,b.creditLimit)}%"></div></div>
+      </div>
+    `).join('')}
+    ${!myBuyers.length?`<div class="empty-state"><div class="es-icon">👥</div><p>No buyers linked yet</p></div>`:''}
+  `;
+}
+
+// ═══════════════════════════════════════ BUYER — INVOICES
+function renderBuyerInvoices() {
+  const myInvoices = state.invoices.filter(i=>i.buyer===currentAccount);
+  const pending = myInvoices.filter(i=>i.status==='pending_buyer');
+  const others = myInvoices.filter(i=>i.status!=='pending_buyer');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">My Invoices</div><div class="sec-sub">Review and manage financing</div></div></div>
+    ${pending.length?`
+      <div class="card mb-16">
+        <div class="card-title">⏳ Awaiting Your Action</div>
+        ${pending.map(inv=>`
+          <div class="invoice-card" style="border-color:var(--amber)">
+            <div class="invoice-row">
+              <div>
+                <div class="fw-600">${inv.id}</div>
+                <div class="text-muted f-12 mt-4">${getMerchant(inv.merchant).name} · ${inv.date}</div>
+              </div>
+              ${invoiceStatus(inv.status)}
+            </div>
+            <div class="text-muted f-12 mt-8" style="margin-bottom:10px">${inv.desc}</div>
+            <div class="invoice-row">
+              <span class="text-gold fw-600" style="font-size:18px">${fmt(inv.total)}</span>
+              <button class="btn btn-primary" onclick="processInvoice('${inv.id}')">📋 Review & Process →</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `:''}
+    <div class="card">
+      <div class="card-title">📄 Invoice History</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice ID</th><th>Merchant</th><th>Amount</th><th>Plan</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            ${others.length?others.map(inv=>`
+              <tr>
+                <td>${inv.id}</td>
+                <td>${getMerchant(inv.merchant).name}</td>
+                <td class="text-gold">${fmt(inv.total)}</td>
+                <td>${inv.plan?`<span class="badge badge-blue">${inv.plan}</span>`:'—'}</td>
+                <td>${invoiceStatus(inv.status)}</td>
+                <td class="text-muted">${inv.date}</td>
+              </tr>
+            `).join('') : `<tr><td colspan="6"><div class="empty-state" style="padding:20px"><p>No previous invoices</p></div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════ BUYER — PROCESS INVOICE (Full Flow)
+function processInvoice(invId) {
+  const inv = state.invoices.find(i=>i.id===invId);
+  const merchant = getMerchant(inv.merchant);
+  const buyer = getBuyer(inv.buyer);
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">📋 Invoice Review — Step 1 of 3</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="steps">
+        <div class="step active"><div class="step-num">1</div><div class="step-label">Review</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">2</div><div class="step-label">Select Plan</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">3</div><div class="step-label">Checkout</div></div>
+      </div>
+      <div class="alert alert-info mb-16"><div class="alert-icon">📄</div><div><div class="alert-title">${merchant.name} has assigned an invoice for your review</div><div class="alert-sub">Invoice ID: ${inv.id} — Due for: Review</div></div></div>
+      <div style="background:var(--bg);border-radius:10px;padding:18px">
+        <div class="flex-between mb-12"><span class="text-muted f-12">MERCHANT</span><span class="fw-600 f-13">${merchant.name}</span></div>
+        <div class="flex-between mb-12"><span class="text-muted f-12">ADDRESS</span><span class="fw-600 f-13">Riyadh, Saudi Arabia</span></div>
+        <div class="flex-between mb-12"><span class="text-muted f-12">BUYER ID</span><span class="fw-600 f-13">${buyer.id}</span></div>
+        <div class="divider"></div>
+        <div class="flex-between mb-12"><span class="text-muted f-12">INVOICE ID</span><span class="fw-600 f-13">${inv.id}</span></div>
+        <div class="flex-between mb-12"><span class="text-muted f-12">INVOICE DATE</span><span class="fw-600 f-13">${inv.date}</span></div>
+        <div class="flex-between mb-12"><span class="text-muted f-12">DESCRIPTION</span><span class="fw-600 f-13" style="max-width:60%;text-align:right">${inv.desc}</span></div>
+        <div class="divider"></div>
+        <div class="flex-between mb-8"><span class="text-muted f-12">SUBTOTAL</span><span class="fw-600">${fmt(inv.amount)}</span></div>
+        <div class="flex-between mb-8"><span class="text-muted f-12">VAT (15%)</span><span class="fw-600">${fmt(inv.vat)}</span></div>
+        <div class="flex-between" style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px"><span class="fw-600">TOTAL</span><span class="text-gold fw-600" style="font-size:18px">${fmt(inv.total)}</span></div>
+      </div>
+      <div class="mt-12 f-12 text-muted" style="text-align:center">Valid up to 30 days from issuance · Invoice Status: Pending Approval</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="showPlanSelect('${invId}')">Proceed to Payment Plan →</button>
+    </div>
+  `,'modal-lg');
+}
+
+function showPlanSelect(invId) {
+  const inv = state.invoices.find(i=>i.id===invId);
+  const b = getBuyer(inv.buyer);
+  const plans = [
+    {id:'3m',label:'3 Months',months:3,payment:Math.round(inv.total/3),fee:'1.5% per month'},
+    {id:'6m',label:'6 Months',months:6,payment:Math.round(inv.total/6),fee:'1.2% per month'},
+    {id:'12m',label:'12 Months',months:12,payment:Math.round(inv.total/12),fee:'1.0% per month'},
+  ];
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">💳 Select Payment Plan — Step 2 of 3</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="steps">
+        <div class="step done"><div class="step-num">✓</div><div class="step-label">Review</div><div class="step-line"></div></div>
+        <div class="step active"><div class="step-num">2</div><div class="step-label">Select Plan</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-num">3</div><div class="step-label">Checkout</div></div>
+      </div>
+      <div class="credit-display mb-16">
+        <div class="credit-label">Available Credit Limit</div>
+        <div class="credit-amount">${fmt(b.creditLimit - b.creditUsed)}</div>
+        <div class="credit-used mt-8 f-12"><span>Invoice: ${fmt(inv.total)}</span><span>Remaining after: ${fmt(b.creditLimit - b.creditUsed - inv.total)}</span></div>
+      </div>
+      <div class="plan-cards" id="plan-cards">
+        ${plans.map(p=>`
+          <div class="plan-card" id="plan-${p.id}" onclick="selectPlan('${p.id}',this)">
+            <div class="plan-title">${p.label}</div>
+            <div class="plan-months">${p.months} installments</div>
+            <div class="plan-payment">${fmt(p.payment)}/mo</div>
+            <div class="plan-fee">${p.fee}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="plan-warning" class="mt-16"></div>
+      <div class="mt-16" style="display:flex;align-items:flex-start;gap:8px">
+        <input type="checkbox" id="terms-check" style="margin-top:3px;width:auto;flex-shrink:0" />
+        <label for="terms-check" style="font-size:12px;color:var(--txt3);text-transform:none;letter-spacing:0;cursor:pointer">I hereby accept the terms & privacy policy of the GNPL financing agreement with Tabashir</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="processInvoice('${invId}')">← Back</button>
+      <button class="btn btn-primary" onclick="proceedCheckout('${invId}')">Next: Checkout →</button>
+    </div>
+  `,'modal-lg');
+  window._selectedPlan = null;
+  window._currentInv = invId;
+}
+
+function selectPlan(id, el) {
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  window._selectedPlan = id;
+}
+
+function proceedCheckout(invId) {
+  if(!window._selectedPlan){showToast('Please select a payment plan','red');return;}
+  if(!document.getElementById('terms-check').checked){showToast('Please accept the terms and conditions','red');return;}
+  const inv = state.invoices.find(i=>i.id===invId);
+  showModal(`
+    <div class="modal-header">
+      <div class="modal-title">🏦 First Payment — Step 3 of 3</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="steps">
+        <div class="step done"><div class="step-num">✓</div><div class="step-label">Review</div><div class="step-line"></div></div>
+        <div class="step done"><div class="step-num">✓</div><div class="step-label">Plan Selected</div></div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step-num">3</div><div class="step-label">Checkout</div></div>
+      </div>
+      <div class="alert alert-warn mb-16"><div class="alert-icon">💳</div><div><div class="alert-title">Please proceed to make your first payment on Edaat</div><div class="alert-sub">Use the reference number below on the Edaat platform to complete your checkout</div></div></div>
+      <div style="background:var(--bg);border:1.5px dashed var(--gold);border-radius:12px;padding:22px;text-align:center">
+        <div class="text-muted f-11 mb-8">EDAAT REFERENCE NUMBER</div>
+        <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--gold);letter-spacing:4px">EDT-${Math.floor(Math.random()*9000000+1000000)}</div>
+        <div class="text-muted f-12 mt-8">Valid for 24 hours · ${fmt(Math.round(inv.total/(window._selectedPlan==='3m'?3:window._selectedPlan==='6m'?6:12)))} first installment</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="completeCheckout('${invId}')">✅ I Have Completed Payment on Edaat</button>
+    </div>
+  `);
+}
+
+function completeCheckout(invId) {
+  const planMap = {'3m':'3-months','6m':'6-months','12m':'12-months'};
+  const inv = state.invoices.find(i=>i.id===invId);
+  inv.status = 'approved';
+  inv.plan = planMap[window._selectedPlan];
+  const b = state.buyers.find(b=>b.id===inv.buyer);
+  b.creditUsed = (b.creditUsed||0) + inv.total;
+  showModal(`
+    <div class="modal-header"><div class="modal-title">✅ Checkout Successful</div><button class="modal-close" onclick="closeModal();renderBuyerInvoices()">✕</button></div>
+    <div class="modal-body" style="text-align:center;padding:40px 24px">
+      <div style="font-size:60px;margin-bottom:16px">🎉</div>
+      <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--green);margin-bottom:8px">Check Out Successful</div>
+      <div class="text-muted f-13 mb-16">Your invoice has been approved and the merchant will be notified to proceed with shipment.</div>
+      <div style="background:var(--bg);border-radius:10px;padding:16px">
+        <div class="flex-between mb-8"><span class="text-muted f-12">Invoice Number</span><span class="fw-600">${invId}</span></div>
+        <div class="flex-between mb-8"><span class="text-muted f-12">GNPL Method Selected</span><span class="badge badge-blue">${planMap[window._selectedPlan]}</span></div>
+        <div class="flex-between"><span class="text-muted f-12">Status</span><span class="badge badge-green">Approved</span></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeModal();renderBuyerInvoices()">Done → Back to Invoices</button></div>
+  `);
+  state.notifications.merchant.unshift({id:'nm'+Date.now(),title:'Invoice Approved — Ready to Ship!',sub:`${getBuyer(inv.buyer).name} approved ${invId}. Proceed with shipment.`,time:'Just now',read:false,action:'orders'});
+}
+
+function renderPaymentPlans() {
+  const myInvoices = state.invoices.filter(i=>i.buyer===currentAccount&&i.plan);
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">My Payment Plans</div><div class="sec-sub">Active GNPL installment schedules</div></div></div>
+    ${myInvoices.length?myInvoices.map(inv=>{
+      const months = inv.plan==='3-months'?3:inv.plan==='6-months'?6:12;
+      const payment = Math.round(inv.total/months);
+      return `
+        <div class="card mb-16">
+          <div class="flex-between mb-12">
+            <div><div class="fw-600" style="font-size:15px">${inv.id}</div><div class="text-muted f-12 mt-4">${getMerchant(inv.merchant).name}</div></div>
+            <div class="flex-gap">${invoiceStatus(inv.status)}<span class="badge badge-blue">${inv.plan}</span></div>
+          </div>
+          <div class="form-grid-3 mb-12">
+            <div style="background:var(--bg);border-radius:8px;padding:12px"><div class="text-muted f-11">Invoice Total</div><div class="text-gold fw-600 mt-4">${fmt(inv.total)}</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px"><div class="text-muted f-11">Monthly Payment</div><div class="fw-600 mt-4">${fmt(payment)}</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px"><div class="text-muted f-11">Remaining</div><div class="text-green fw-600 mt-4">${months} payments</div></div>
+          </div>
+          <div class="timeline">
+            ${Array.from({length:Math.min(months,4)},(_,i)=>`
+              <div class="tl-item">
+                <div class="tl-dot ${i===0?'done':i===1?'active':''}"></div>
+                <div class="tl-line"></div>
+                <div class="tl-content">
+                  <div class="tl-title">Installment ${i+1} — ${fmt(payment)}</div>
+                  <div class="tl-sub">${i===0?'Paid via Edaat':i===1?'Due in 25 days':'Upcoming'}</div>
+                </div>
+              </div>
+            `).join('')}
+            ${months>4?`<div class="text-muted f-12" style="padding-left:24px">+ ${months-4} more installments...</div>`:''}
+          </div>
+        </div>
+      `;
+    }).join(''):
+    `<div class="empty-state"><div class="es-icon">💳</div><p>No active payment plans yet</p></div>`}
+  `;
+}
+
+// ═══════════════════════════════════════ PROFILE
+function renderProfile() {
+  const isM = currentRole==='merchant';
+  const entity = isM ? getMerchant(currentAccount) : getBuyer(currentAccount);
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">My Profile</div><div class="sec-sub">Account & company details</div></div></div>
+    <div style="max-width:680px">
+      <div class="card mb-16">
+        <div class="card-title">🏢 Company Information</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Company Name</label><input value="${entity.name}" style="margin-top:6px" /></div>
+          <div class="form-group"><label>CR Number</label><input value="${entity.cr}" style="margin-top:6px" /></div>
+          <div class="form-group"><label>VAT Number</label><input value="${entity.vat}" style="margin-top:6px" /></div>
+          <div class="form-group"><label>Contact</label><input value="${entity.phone}" style="margin-top:6px" /></div>
+          <div class="form-group"><label>Email</label><input value="${entity.email}" style="margin-top:6px" /></div>
+          <div class="form-group"><label>Representative</label><input value="${entity.rep}" style="margin-top:6px" /></div>
+        </div>
+        <div class="flex-gap mt-16" style="justify-content:flex-end"><button class="btn btn-primary">Save Changes</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📄 Uploaded Documents</div>
+        ${['Commercial Registration','Power of Attorney','IBAN Letter','VAT Certificate'].map(doc=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:16px">📋</span>
+            <div style="flex:1"><div class="fw-600 f-13">${doc}</div><div class="text-green f-12 mt-4">✅ Uploaded & Verified</div></div>
+            <button class="btn btn-ghost btn-sm">Update</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderSettings() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Platform Settings</div></div></div>
+    <div style="max-width:600px">
+      <div class="card mb-16">
+        <div class="card-title">⚙️ General Configuration</div>
+        ${[['GNPL Fee Rate','1.2% monthly'],['Max Credit Limit','SAR 5,000,000'],['Installment Options','3, 6, 12 months'],['Invoice Validity','30 days'],['VAT Rate','15%']].map(([k,v])=>`
+          <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <span class="fw-600 f-13">${k}</span><span class="text-gold f-13">${v}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card">
+        <div class="card-title">🔔 Notification Settings</div>
+        ${['New merchant applications','New buyer applications','Invoice status changes','Credit limit alerts'].map(item=>`
+          <div class="flex-between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <span class="f-13">${item}</span>
+            <div class="switch on"></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════ NOTIFICATIONS
+function buildNotifications() {
+  const notifs = state.notifications[currentRole]||[];
+  const unread = notifs.filter(n=>!n.read).length;
+  document.getElementById('notif-dot').style.display = unread?'block':'none';
+  const list = document.getElementById('notif-list');
+  list.innerHTML = notifs.length ? notifs.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}" onclick="clickNotif('${n.id}','${n.action}')">
+      <div class="notif-item-title">${n.title}</div>
+      <div class="notif-item-sub">${n.sub}</div>
+      <div class="notif-item-time">${n.time}</div>
+    </div>
+  `).join('') : `<div class="empty-state" style="padding:30px"><div class="es-icon">🔔</div><p>No notifications</p></div>`;
+}
+
+function clickNotif(id, action) {
+  state.notifications[currentRole].find(n=>n.id===id).read = true;
+  buildNotifications();
+  toggleNotif();
+  navigate(action);
+}
+
+function toggleNotif() {
+  notifOpen = !notifOpen;
+  document.getElementById('notif-panel').classList.toggle('open', notifOpen);
+}
+
+// ═══════════════════════════════════════ MODAL
+function showModal(html, cls='') {
+  document.getElementById('modal-container').innerHTML = `
+    <div class="modal-overlay" onclick="handleOverlayClick(event)">
+      <div class="modal ${cls}">${html}</div>
+    </div>
+  `;
+}
+
+function handleOverlayClick(e) {
+  if(e.target.classList.contains('modal-overlay')) closeModal();
+}
+
+function closeModal() {
+  document.getElementById('modal-container').innerHTML = '';
+}
+
+// ═══════════════════════════════════════ HELPERS
+function simulateUpload(boxId, labelId) {
+  const box = document.getElementById(boxId);
+  const label = document.getElementById(labelId);
+  box.classList.add('uploaded');
+  label.textContent = '✅ File uploaded successfully';
+}
+
+function showToast(msg, color='green') {
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--${color==='green'?'green':color==='red'?'red':'gold'});color:var(--txt);padding:12px 20px;border-radius:10px;z-index:9999;font-size:13px;font-weight:600;animation:fadeUp .2s ease;max-width:320px`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+// ═══════════════════════════════════════ ONBOARDING WIZARD (for new registrations)
+// (These flows show what new users see before being in the system)
+function viewMerchantDetail(id) {
+  const m = getMerchant(id);
+  showModal(`
+    <div class="modal-header"><div class="modal-title">🏪 ${m.name}</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        ${[['Company Name',m.name],['CR Number',m.cr],['VAT Number',m.vat],['Representative',m.rep],['Email',m.email],['Phone',m.phone],['Sector',m.sector],['Status',m.status],['Applied',m.date],['Invoicing Email',m.fees_email]].map(([k,v])=>`
+          <div class="form-group"><label>${k}</label><input value="${v}" style="margin-top:6px" readonly /></div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()">Close</button></div>
+  `,'modal-lg');
+}
+
+
+function renderFlowchart() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="sec-header"><div><div class="sec-title">Process Flowchart</div><div class="sec-sub">Complete B2B GNPL workflow — Onboarding to Settlement</div></div>
+      <div class="flex-gap">
+        <button class="btn btn-ghost btn-sm" onclick="window.open('','_blank').document.write(document.getElementById('main-content').innerHTML)">🔗 Open Full Screen</button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print</button>
+      </div>
+    </div>
+    <div id="fc-wrap" style="overflow-x:auto">` + buildFlowchartHTML() + `</div>
+  `;
+}
+
+function buildFlowchartHTML() {
+  return `
+  <style>
+    .fc{font-family:'DM Sans',sans-serif;color:#eef3ff;padding:8px 0}
+    .fc-phase{display:flex;align-items:center;gap:12px;margin:28px 0 16px}
+    .fc-phase-line{flex:1;height:1px;background:rgba(255,255,255,.07)}
+    .fc-phase-pill{font-family:'Sora',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 16px;border-radius:20px;white-space:nowrap}
+    .fc-cols{display:grid;grid-template-columns:1fr 72px 1fr 72px 1fr;gap:0;align-items:start}
+    .fc-col-hd{text-align:center;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 4px 18px}
+    .fc-node{border-radius:12px;padding:12px 14px;margin-bottom:12px;border:1px solid transparent;position:relative}
+    .fc-node-icon{font-size:18px;margin-bottom:5px;display:block}
+    .fc-node-title{font-family:'Sora',sans-serif;font-size:12px;font-weight:700;margin-bottom:3px}
+    .fc-node-sub{font-size:11px;color:rgba(255,255,255,.45);line-height:1.4}
+    .fc-m{background:rgba(15,75,143,.15);border-color:rgba(15,75,143,.4)}.fc-m .fc-node-title{color:#c8dcff}
+    .fc-a{background:rgba(251,171,24,.09);border-color:rgba(251,171,24,.3)}.fc-a .fc-node-title{color:#FBAB18}
+    .fc-b{background:rgba(18,217,138,.08);border-color:rgba(18,217,138,.3)}.fc-b .fc-node-title{color:#12d98a}
+    .fc-sys{grid-column:1/-1;background:linear-gradient(135deg,rgba(15,75,143,.2),rgba(251,171,24,.07));border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:16px;margin:6px 0}
+    .fc-sys .fc-node-icon{font-size:26px;margin:0;flex-shrink:0}
+    .fc-sys .fc-node-title{font-size:14px;color:#fff;margin-bottom:3px}
+    .fc-ok{display:inline-block;background:rgba(18,217,138,.12);border:1px solid rgba(18,217,138,.4);color:#12d98a;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px}
+    .fc-no{display:inline-block;background:rgba(255,77,96,.12);border:1px solid rgba(255,77,96,.4);color:#ff4d60;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px}
+    .fc-live{border:2px solid #12d98a!important;border-radius:40px!important;text-align:center;padding:14px!important}
+    .fc-live .fc-node-title{color:#12d98a;font-size:13px}
+    .fc-va{display:flex;flex-direction:column;align-items:center;margin:-2px auto 8px}
+    .fc-vl{width:2px;height:20px;background:rgba(255,255,255,.18)}
+    .fc-vh{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid rgba(255,255,255,.35)}
+    .fc-ha{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:40px}
+    .fc-hl{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:5px;text-align:center}
+    .fc-ht{display:flex;align-items:center;width:100%}
+    .fc-hline{flex:1;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.4))}
+    .fc-hhead{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid rgba(255,255,255,.4)}
+    .fc-hline-r{flex:1;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.15))}
+    .fc-hhead-r{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid rgba(255,255,255,.4)}
+    .fc-step{position:absolute;top:-9px;left:12px;width:18px;height:18px;background:#0F4B8F;border:2px solid #FBAB18;border-radius:50%;font-family:'Sora',sans-serif;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center}
+    .fc-step.am{background:#FBAB18;color:#000;border-color:#fff}
+    .fc-step.gn{background:#12d98a;color:#000;border-color:#fff}
+    .fc-dl{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:3px}
+    .fc-dl::before{content:'· '}
+  </style>
+  <div class="fc">
+
+    <!-- LEGEND -->
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px;padding:14px 18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px">
+      <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.55)"><div style="width:11px;height:11px;border-radius:2px;background:#0F4B8F"></div>Merchant</div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.55)"><div style="width:11px;height:11px;border-radius:2px;background:#FBAB18"></div>Admin / Platform</div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.55)"><div style="width:11px;height:11px;border-radius:2px;background:#12d98a"></div>Buyer</div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.55)"><div style="width:11px;height:11px;border-radius:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)"></div>System</div>
+    </div>
+
+    <!-- ══ PHASE 1 ══ -->
+    <div class="fc-phase"><div class="fc-phase-line"></div><div class="fc-phase-pill" style="background:rgba(15,75,143,.15);border:1px solid rgba(15,75,143,.4);color:#7aaee8">Phase 1 — Merchant Onboarding</div><div class="fc-phase-line"></div></div>
+    <div class="fc-cols">
+      <div class="fc-col-hd" style="color:#0F4B8F">🏪 Merchant</div><div></div>
+      <div class="fc-col-hd" style="color:#FBAB18">⚙️ Admin</div><div></div>
+      <div class="fc-col-hd" style="color:#12d98a">🏢 Buyer</div>
+
+      <div class="fc-node fc-m"><span class="fc-step">1</span><span class="fc-node-icon">📝</span><div class="fc-node-title">Merchant Registration</div><div class="fc-node-sub">Submits registration form online or via Tabashir rep</div></div>
+      <div class="fc-ha"><div class="fc-hl">submits docs</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div class="fc-node fc-m"><span class="fc-step">2</span><span class="fc-node-icon">📁</span><div class="fc-node-title">Document Upload</div><div class="fc-node-sub">CR Certificate · Power of Attorney + Rep ID · Bank IBAN Letter · VAT Certificate</div></div>
+      <div class="fc-ha"><div class="fc-hl">for review</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div></div>
+
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">3</span><span class="fc-node-icon">🔍</span><div class="fc-node-title">KYC Review</div><div class="fc-node-sub">Verify CR, VAT, IBAN · Authenticate all documents · Internal compliance check</div></div>
+      <div></div><div></div>
+
+      <div></div><div></div><div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a" style="text-align:center"><span class="fc-node-icon">⚖️</span><div class="fc-node-title">Approve / Reject?</div><div><span class="fc-ok">✓ Approve</span> <span class="fc-no">✕ Reject</span></div></div>
+      <div></div><div></div>
+
+      <div></div><div></div><div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div class="fc-node fc-m"><span class="fc-step">5</span><span class="fc-node-icon">✍️</span><div class="fc-node-title">Contract Signing</div><div class="fc-node-sub">Signs platform agreement &amp; service terms</div></div>
+      <div class="fc-ha" style="flex-direction:column-reverse"><div class="fc-ht"><div class="fc-hhead-r"></div><div class="fc-hline-r"></div></div><div class="fc-hl" style="margin-top:5px">dispatches</div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">4</span><span class="fc-node-icon">✅</span><div class="fc-node-title">Merchant Approved</div><div class="fc-node-sub">Account activated · Contract dispatched</div></div>
+      <div></div><div></div>
+
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div><div></div><div></div>
+
+      <div class="fc-node fc-live"><span class="fc-node-icon">🟢</span><div class="fc-node-title">Merchant LIVE</div><div class="fc-node-sub" style="font-size:10.5px;margin-top:3px">Can now upload invoices</div></div>
+      <div></div><div></div><div></div><div></div>
+    </div>
+
+    <!-- ══ PHASE 2 ══ -->
+    <div class="fc-phase"><div class="fc-phase-line"></div><div class="fc-phase-pill" style="background:rgba(18,217,138,.08);border:1px solid rgba(18,217,138,.3);color:#12d98a">Phase 2 — Buyer Onboarding &amp; Credit Assessment</div><div class="fc-phase-line"></div></div>
+    <div class="fc-cols">
+      <div class="fc-col-hd" style="color:#0F4B8F">🏪 Merchant</div><div></div>
+      <div class="fc-col-hd" style="color:#FBAB18">⚙️ Admin</div><div></div>
+      <div class="fc-col-hd" style="color:#12d98a">🏢 Buyer</div>
+
+      <div></div><div></div><div></div>
+      <div class="fc-ha" style="flex-direction:column-reverse"><div class="fc-ht"><div class="fc-hhead-r"></div><div class="fc-hline-r"></div></div><div class="fc-hl" style="margin-top:5px">registers</div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">6</span><span class="fc-node-icon">📝</span><div class="fc-node-title">Buyer Registration</div><div class="fc-node-sub">Registers on platform, linked to merchant(s)</div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">7</span><span class="fc-node-icon">📦</span><div class="fc-node-title">Document Submission</div><div class="fc-node-sub">CR · Owner/Attorney ID · Certified IBAN · VAT Certificate · Audited Financials · VAT Returns (4 Qtrs) · Bank Statements (6 Months)</div></div>
+
+      <div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+      <div class="fc-ha" style="flex-direction:column-reverse"><div class="fc-ht"><div class="fc-hhead-r"></div><div class="fc-hline-r"></div></div><div class="fc-hl" style="margin-top:5px">sent to</div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">8</span><span class="fc-node-icon">🗂️</span><div class="fc-node-title">Document Verification</div><div class="fc-node-sub">Verify all documents · AML / Sanctions check · Financial health review</div></div>
+      <div></div><div></div>
+
+      <div></div><div></div><div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">9</span><span class="fc-node-icon">📊</span><div class="fc-node-title">Credit Assessment</div><div class="fc-node-sub">Analyze financials &amp; bank statements · Risk rating · Determine credit limit &amp; payment terms</div></div>
+      <div></div><div></div>
+
+      <div></div><div></div><div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a" style="text-align:center"><span class="fc-node-icon">⚖️</span><div class="fc-node-title">Credit Approved?</div><div><span class="fc-ok">✓ Set Limit</span> <span class="fc-no">✕ Decline</span></div></div>
+      <div></div><div></div>
+
+      <div></div><div></div><div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div><div></div><div></div>
+
+      <div></div><div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">10</span><span class="fc-node-icon">📋</span><div class="fc-node-title">Contract &amp; Guarantees</div><div class="fc-node-sub">GNPL agreement dispatched · Guarantees requested · System configured</div></div>
+      <div class="fc-ha"><div class="fc-hl">signs &amp; returns</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">11</span><span class="fc-node-icon">✍️</span><div class="fc-node-title">Sign &amp; Submit Guarantees</div><div class="fc-node-sub">Signs GNPL contract · Provides required security guarantees</div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-live"><span class="fc-node-icon">🟢</span><div class="fc-node-title">Buyer LIVE</div><div class="fc-node-sub" style="font-size:10.5px;margin-top:3px">Credit limit active · Ready to finance invoices</div></div>
+    </div>
+
+    <!-- ══ PHASE 3 ══ -->
+    <div class="fc-phase"><div class="fc-phase-line"></div><div class="fc-phase-pill" style="background:rgba(251,171,24,.1);border:1px solid rgba(251,171,24,.4);color:#FBAB18">Phase 3 — Invoice Financing &amp; Fulfillment</div><div class="fc-phase-line"></div></div>
+    <div class="fc-cols">
+      <div class="fc-col-hd" style="color:#0F4B8F">🏪 Merchant</div><div></div>
+      <div class="fc-col-hd" style="color:#FBAB18">⚙️ Platform</div><div></div>
+      <div class="fc-col-hd" style="color:#12d98a">🏢 Buyer</div>
+
+      <div class="fc-sys"><span class="fc-node-icon">🔗</span><div><div class="fc-node-title">Both Parties Active in System</div><div class="fc-node-sub">Merchant &amp; Buyer accounts live · Credit limit assigned · Platform ready for invoice financing</div></div></div>
+
+      <div class="fc-node fc-m"><span class="fc-step">12</span><span class="fc-node-icon">📤</span><div class="fc-node-title">Upload Invoice</div><div class="fc-node-sub">Invoice PDF + data: ID, dates, amounts, VAT (15%), description</div></div>
+      <div class="fc-ha"><div class="fc-hl">routed to</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">13</span><span class="fc-node-icon">⚙️</span><div class="fc-node-title">Invoice Processed</div><div class="fc-node-sub">Logged · Credit availability verified · Buyer notified</div></div>
+      <div class="fc-ha"><div class="fc-hl">assigned to</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">14</span><span class="fc-node-icon">📥</span><div class="fc-node-title">Invoice Received</div><div class="fc-node-sub">Notified via platform &amp; email · Visible in dashboard</div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">15</span><span class="fc-node-icon">🔎</span><div class="fc-node-title">Review Invoice</div><div class="fc-node-sub">Reviews merchant details, amounts, VAT breakdown</div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-b" style="text-align:center"><span class="fc-node-icon">⚖️</span><div class="fc-node-title">Accept Invoice?</div><div><span class="fc-ok">✓ Accept</span> <span class="fc-no">✕ Reject</span></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">16</span><span class="fc-node-icon">💳</span><div class="fc-node-title">Select Payment Plan</div><div class="fc-node-sub">3 Months · 6 Months · 12 Months · Accepts T&amp;Cs</div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div></div><div></div><div></div><div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">17</span><span class="fc-node-icon">🏦</span><div class="fc-node-title">First Payment via Edaat</div><div class="fc-node-sub">Pays first installment using platform reference number on Edaat</div></div>
+
+      <div class="fc-node fc-m"><span class="fc-step">19</span><span class="fc-node-icon">🚚</span><div class="fc-node-title">Confirm &amp; Ship Order</div><div class="fc-node-sub">Ships goods · Enters tracking · Buyer notified of dispatch</div></div>
+      <div class="fc-ha" style="flex-direction:column-reverse"><div class="fc-ht"><div class="fc-hhead-r"></div><div class="fc-hline-r"></div></div><div class="fc-hl" style="margin-top:5px">notify to ship</div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">18</span><span class="fc-node-icon">✅</span><div class="fc-node-title">Payment Confirmed</div><div class="fc-node-sub">Invoice → Approved · Credit utilized · Merchant notified to ship</div></div>
+      <div class="fc-ha"><div class="fc-hl">checkout done</div><div class="fc-ht"><div class="fc-hline"></div><div class="fc-hhead"></div></div></div>
+      <div class="fc-node fc-b"><span class="fc-step gn">18b</span><span class="fc-node-icon">🎉</span><div class="fc-node-title">Invoice Approved</div><div class="fc-node-sub">Checkout complete · Awaiting shipment · Installments active</div></div>
+
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+      <div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+      <div></div>
+      <div class="fc-va"><div class="fc-vl"></div><div class="fc-vh"></div></div>
+
+      <div class="fc-node fc-live"><span class="fc-node-icon">💰</span><div class="fc-node-title">Merchant Settled</div><div class="fc-node-sub" style="font-size:10.5px;margin-top:3px">Tabashir pays merchant invoice value</div></div>
+      <div></div>
+      <div class="fc-node fc-a"><span class="fc-step am">20</span><span class="fc-node-icon">🔄</span><div class="fc-node-title">Ongoing Collection</div><div class="fc-node-sub">Tabashir collects remaining installments from buyer monthly until full settlement</div></div>
+      <div></div>
+      <div class="fc-node fc-live"><span class="fc-node-icon">📅</span><div class="fc-node-title">Installments Paid</div><div class="fc-node-sub" style="font-size:10.5px;margin-top:3px">Buyer pays monthly on Edaat until full settlement</div></div>
+    </div>
+
+  </div>`;
+}
+
+// Init login screen
+setRole('admin', document.querySelector('.role-tab'));
+</script>
+</body>
+</html>
